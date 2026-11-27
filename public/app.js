@@ -30,7 +30,7 @@
   var byId = {}; PAGES.forEach(function (p) { byId[p.id] = p; });
 
   // ---------------- state ----------------
-  var S = null, META = { label: 'Loading…', id: null, seed: true }, DB = null, DL = null, CANWRITE = false, PENDING = null;
+  var CANEDIT = null, S = null, META = { label: 'Loading…', id: null, seed: true }, DB = null, DL = null, CANWRITE = false, PENDING = null;
   var boardCache = {};
 
   // ---------------- format ----------------
@@ -280,7 +280,7 @@
   }
   function gz(str) { if (!window.CompressionStream) return Promise.resolve(new Blob([str])); return new Response(new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'))).blob(); }
   function gunzip(buf) { var u = new Uint8Array(buf); if (u[0] === 0x1f && u[1] === 0x8b && window.DecompressionStream) return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); return Promise.resolve(new TextDecoder().decode(buf)); }
-  var INDEX = { snapshots: [], current: null };
+  var INDEX = { snapshots: [], current: null }, DIAG = null;
   function emptyS() { return { v: 1, have: {}, sources: {}, empty: true }; }
   function showAuth(kind, msg) {
     document.getElementById('app').classList.add('locked');
@@ -305,6 +305,7 @@
       if (r.status !== 200) { showAuth(r.status === 401 ? 'login' : 'down'); return; }
       return r.json().then(function (j) {
         ROLE = j.role; CANWRITE = ROLE === 'admin'; buildNav();
+        if (ROLE === 'admin') call('diag').then(function (r) { return r.json(); }).then(function (d) { DIAG = d; var el = document.getElementById('diag'); if (el) el.innerHTML = diagText(); }).catch(function () { });
         return call('state').then(function (r2) { return r2.json(); }).then(function (st) {
           INDEX = st.index || INDEX;
           if (!INDEX.current) { setS(emptyS(), { label: 'No data yet', seed: false, id: null }); return; }
@@ -333,6 +334,14 @@
     return fetch('seed.json').then(function (r) { return r.json(); }).then(function (s) { setS(s, { label: 'FOCUS exports to 20 Nov 2026 (starting data)', seed: true, id: null }); if (note) toast(note, 7000); });
   }
   function withTimeout(p, ms) { return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, ms); })]); }
+  function b64(buf) { var u = new Uint8Array(buf), out = '', k = 0x8000; for (var i = 0; i < u.length; i += k) out += String.fromCharCode.apply(null, u.subarray(i, i + k)); return btoa(out); }
+  function unb64(str) { var bin = atob(str), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; }
+  function dbPack(json) { return gz(json).then(function (bl) { return bl.arrayBuffer(); }).then(function (buf) { var u = new Uint8Array(buf), zipped = u[0] === 0x1f && u[1] === 0x8b; var t = zipped ? b64(buf) : json, parts = []; for (var i = 0; i < t.length; i += 60000) parts.push(t.slice(i, i + 60000)); return { enc: zipped ? 'gz64' : 'raw', parts: parts }; }); }
+  function dbRead(id, d) {
+    if (d.json) return Promise.resolve(JSON.parse(d.json));
+    var ps = []; for (var i = 0; i < (d.n || 0); i++) ps.push(DB.doc('snapshots/' + id + '/parts/p' + i).get());
+    return Promise.all(ps).then(function (docs) { var t = docs.map(function (x) { if (!x.exists) throw new Error('part missing'); return x.data().d; }).join(''); return d.enc === 'gz64' ? gunzip(unb64(t)) : t; }).then(function (t) { return JSON.parse(t); });
+  }
   function loadCurrent() {
     if (!DB) return loadSeed();
     return withTimeout(DB.doc('state/current').get(), 10000).then(function (cur) {
@@ -340,7 +349,7 @@
       var id = cur.data().id;
       return withTimeout(DB.doc('snapshots/' + id).get(), 10000).then(function (sn) {
         if (!sn.exists) return loadSeed('The saved data could not be found; showing the starting data.');
-        var d = sn.data(); setS(JSON.parse(d.json), { label: d.label, seed: false, id: id, savedAt: d.savedAt });
+        var d = sn.data(); return dbRead(id, d).then(function (s2) { setS(s2, { label: d.label, seed: false, id: id, savedAt: d.savedAt }); });
       });
     }).catch(function () { return loadSeed('Saved data could not be reached; showing the starting data.'); });
   }
@@ -370,11 +379,12 @@
     var canSave = (!!DB || !!API) && CANWRITE;
     v.innerHTML = '<h2 class="sec">Upload & data health</h2><p class="lead">Drop the FOCUS exports here exactly as FOCUS gives them (or a filled template from the Templates page). Each file is recognised by its column headings, so file names do not matter. You can upload one file or all of them; anything you don’t upload keeps its current figures.</p>' +
       '<div class="drop" id="drop"><b style="font-size:17px">Drop Excel files here</b><br><span class="muted">or click to choose · .xlsx / .xls · several at once</span><input type="file" id="fi" multiple accept=".xlsx,.xls,.csv" style="display:none"></div>' +
-      '<div id="review" style="margin-top:14px"></div>' +
+      '<div class="banner info" id="diag" style="margin-top:12px;font-size:13.5px">' + diagText() + '</div><div id="review" style="margin-top:14px"></div>' +
       '<h2 class="sec" style="margin-top:22px">Data now in use</h2><p class="lead">' + esc(META.label) + (META.savedAt ? ' · saved ' + esc(new Date(META.savedAt).toLocaleString('en-IN')) : '') + '</p><div class="card">' + healthTable(S) + '</div>' +
       '<h2 class="sec" style="margin-top:22px">Upload history</h2><div class="card" id="hist"><span class="muted">' + (DB || API ? 'Loading…' : 'History is kept when the page is opened on claude.ai.') + '</span></div>' +
       (canSave ? '' : '<p class="muted" style="margin-top:10px">' + (API ? 'You are signed in with the team password, which can view only. Sign in with the admin password to save uploads for everyone.' : DB ? 'You can view your own upload; only editors of this page can save it for everyone.' : '') + '</p>');
     var drop = v.querySelector('#drop'), fi = v.querySelector('#fi');
+    setTimeout(showReview, 0);
     drop.onclick = function () { fi.click(); };
     drop.ondragover = function (e) { e.preventDefault(); drop.classList.add('hov'); };
     drop.ondragleave = function () { drop.classList.remove('hov'); };
@@ -399,10 +409,16 @@
       el.querySelectorAll('[data-use]').forEach(function (b) { b.onclick = function () { useSnapshot(b.getAttribute('data-use')); }; });
     }).catch(function () { var el = v.querySelector('#hist'); if (el) el.innerHTML = '<span class="muted">History could not be read just now.</span>'; });
   }
+  function diagText() {
+    var x = window.XLSX ? '<span class="st-ok">ready</span>' : '<span class="st-bad">not loaded – reload the page</span>';
+    var st = API ? (!ROLE ? '<span class="st-bad">not signed in</span>' : !DIAG ? 'checking…' : DIAG.write && DIAG.read ? '<span class="st-ok">private Blob store connected and writable</span>' : !DIAG.storeToken ? '<span class="st-bad">no Blob store connected to this project (Vercel → Storage → connect a Private Blob store, then redeploy)</span>' : '<span class="st-bad">Blob store refused: ' + esc(DIAG.detail || 'unknown') + '</span>') : DB ? '<span class="st-ok">shared storage connected</span>' : '<span class="st-bad">shared storage not available in this view – open the page on claude.ai</span>';
+    var acc = API ? (ROLE === 'admin' ? 'admin (can save)' : 'team (view only)') : DB ? (CANEDIT ? 'owner / editor (can save)' : 'can try to save') : 'view only';
+    return '<b>Status</b> · Excel reader: ' + x + ' · Storage: ' + st + ' · Access: ' + esc(acc);
+  }
   function readFiles(list) {
     var files = Array.prototype.slice.call(list || []); if (!files.length) return;
     var rv = document.getElementById('review'); rv.innerHTML = '<div class="banner info">Reading ' + files.length + ' file(s)…</div>';
-    Promise.all(files.map(function (f) { return f.arrayBuffer().then(function (buf) { try { return E.readWorkbook(buf, f.name); } catch (err) { return [{ file: f.name, tpl: null, rows: [], warnings: ['Could not be read as an Excel file.'] }]; } }); }))
+    Promise.all(files.map(function (f) { return f.arrayBuffer().then(function (buf) { try { return E.readWorkbook(buf, f.name); } catch (err) { return [{ file: f.name, tpl: null, rows: [], warnings: ['Could not be read as an Excel file (' + String(err && err.message || err) + ').'] }]; } }); }))
       .then(function (res) {
         var sheets = [].concat.apply([], res);
         PENDING = sheets.filter(function (s) { return s.tpl && s.rows.length; });
@@ -413,14 +429,20 @@
         if (ids.REGISTER && !ids.STOCK) h += '<div class="banner warn" style="margin-top:10px">Purchase Register uploaded without Purchased vs Consumed: critical single-source items need both. Add that export to the same upload for the risk figures.</div>';
         if (!PENDING.length) h += '<div class="banner warn" style="margin-top:10px">Nothing to apply. Check that the files are the FOCUS exports or filled templates.</div>';
         else h += '<div class="row" style="margin-top:12px"><button class="btn y" id="apply">' + ((DB || API) && CANWRITE ? 'Save as current data for everyone' : 'Apply for me (not saved)') + '</button>' + ((DB || API) && CANWRITE ? '<button class="btn o" id="preview">Preview only</button>' : '') + '<span class="muted">Files not in this upload keep their current figures.</span></div>';
-        rv.innerHTML = h + '</div>';
-        var ap = document.getElementById('apply'), pv = document.getElementById('preview');
-        if (ap) ap.onclick = function () { applyPending((DB || API) && CANWRITE); };
-        if (pv) pv.onclick = function () { applyPending(false); };
+        REVIEW = h + '</div>'; showReview();
       });
+  }
+  var REVIEW = '';
+  function showReview() {
+    var rv = document.getElementById('review'); if (!rv || !REVIEW) return;
+    rv.innerHTML = REVIEW.replace(/(id="apply">)[^<]*/, '$1' + ((DB || API) && CANWRITE ? 'Save as current data for everyone' : 'Apply for me (not saved)'));
+    var ap = document.getElementById('apply'), pv = document.getElementById('preview');
+    if (ap) ap.onclick = function () { applyPending((DB || API) && CANWRITE); };
+    if (pv) pv.onclick = function () { applyPending(false); };
   }
   function applyPending(save) {
     if (!PENDING || !PENDING.length) return;
+    REVIEW = '';
     var nw = E.build(PENDING), merged = merge(S && S.empty ? {} : S, nw), label = labelFor(merged); delete merged.empty;
     var files = PENDING.map(function (s) { return s.tpl.name; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
     if (!save) { setS(merged, { label: label + ' (preview, not saved)', seed: false, id: null }); toast('Applied for you only. Reload to go back to the saved data.'); location.hash = '#home'; return; }
@@ -429,25 +451,27 @@
       gz(JSON.stringify(merged)).then(function (body) {
         var meta = btoa(unescape(encodeURIComponent(JSON.stringify({ label: label, files: files }))));
         return call('snapshot', { method: 'POST', headers: { 'Content-Type': 'application/octet-stream', 'x-meta': meta }, body: body });
-      }).then(function (r) { if (!r.ok) throw new Error('refused'); return r.json(); })
+      }).then(function (r) { if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error('server ' + r.status + ' ' + (j.error || '') + (j.detail ? ': ' + j.detail : '')); }); return r.json(); })
         .then(function (j) { INDEX = j.index; setS(merged, { label: label, seed: false, id: j.id, savedAt: new Date().toISOString() }); toast('Saved. Everyone now sees this data.'); location.hash = '#home'; })
-        .catch(function (e) { if (btn1) { btn1.disabled = false; btn1.textContent = 'Save as current data for everyone'; } if (String(e && e.message) !== 'signed_out') toast('Could not save. The data was not changed.', 8000); });
+        .catch(function (e) { if (btn1) { btn1.disabled = false; btn1.textContent = 'Save as current data for everyone'; } if (String(e && e.message) !== 'signed_out') { toast('Could not save. The data was not changed.', 8000); var rv = document.getElementById('review'); if (rv) rv.insertAdjacentHTML('afterbegin', '<div class="banner warn">Saving failed: <b>' + esc(String(e && e.message || 'error')) + '</b>. Please send this line to Claude.</div>'); } });
       return;
     }
     var id = 's' + Date.now(), savedAt = new Date().toISOString(), json = JSON.stringify(merged);
-    if (json.length > 240000) { toast('This upload is too large to save in one record. Please tell Claude so the store can be split.', 8000); return; }
+    if (json.length > 5000000) { toast('This upload is too large to save in one record. Please tell Claude so the store can be split.', 8000); return; }
     var btn = document.getElementById('apply'); if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
-    DB.doc('snapshots/' + id).set({ json: json, label: label, savedAt: savedAt })
+    var pk;
+    dbPack(json).then(function (p) { pk = p; return DB.doc('snapshots/' + id).set({ label: label, savedAt: savedAt, enc: p.enc, n: p.parts.length }); })
+      .then(function () { return pk.parts.reduce(function (pr, part, i) { return pr.then(function () { return DB.doc('snapshots/' + id + '/parts/p' + i).set({ d: part }); }); }, Promise.resolve()); })
       .then(function () { return DB.doc('snapmeta/' + id).set({ label: label, savedAt: savedAt, files: files }); })
       .then(function () { return DB.doc('state/current').set({ id: id, savedAt: savedAt }); })
       .then(function () { setS(merged, { label: label, seed: false, id: id, savedAt: savedAt }); toast('Saved. Everyone now sees this data.'); location.hash = '#home'; })
-      .catch(function (e) { if (btn) { btn.disabled = false; btn.textContent = 'Save as current data for everyone'; } toast('Could not save (' + (e && e.code || 'error') + '). The data was not changed.', 8000); });
+      .catch(function (e) { if (btn) { btn.disabled = false; btn.textContent = 'Save as current data for everyone'; } var why = (e && (e.code || e.message)) || 'error'; toast('Could not save (' + why + '). The data was not changed.', 10000); var rv = document.getElementById('review'); if (rv) rv.insertAdjacentHTML('afterbegin', '<div class="banner warn">Saving failed: <b>' + esc(String(why)) + '</b>' + (e && e.message && e.code ? ' – ' + esc(e.message) : '') + '. Please send this line to Claude.</div>'); });
   }
   function useSnapshot(id) {
     if (API) { call('use', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id }) }).then(function (r) { return r.json(); }).then(function (j) { INDEX = j.index || INDEX; return serverLoad(id); }).then(function () { toast('Switched to the selected upload.'); }).catch(function () { toast('Could not switch just now.'); }); return; }
     DB.doc('snapshots/' + id).get().then(function (sn) {
       if (!sn.exists) { toast('That upload is no longer stored.'); return; }
-      var d = sn.data(); return DB.doc('state/current').set({ id: id, savedAt: new Date().toISOString() }).then(function () { setS(JSON.parse(d.json), { label: d.label, seed: false, id: id, savedAt: d.savedAt }); toast('Switched to: ' + d.label); });
+      var d = sn.data(); return dbRead(id, d).then(function (s2) { return DB.doc('state/current').set({ id: id, savedAt: new Date().toISOString() }).then(function () { return s2; }); }).then(function (s2) { setS(s2, { label: d.label, seed: false, id: id, savedAt: d.savedAt }); toast('Switched to: ' + d.label); });
     }).catch(function () { toast('Could not switch just now.'); });
   }
 
@@ -515,7 +539,7 @@
     Promise.all([cl.use('db'), cl.use('user')]).then(function (r) {
       DB = r[0]; var u = r[1];
       var canP = u && u.canEdit ? Promise.resolve(u.canEdit()).catch(function () { return false; }) : Promise.resolve(false);
-      return canP.then(function (c) { CANWRITE = !!c && !!DB; return loadCurrent(); });
+      return canP.then(function (c) { CANEDIT = !!c; CANWRITE = !!DB; return loadCurrent(); });
     }).catch(function () { loadSeed(); });
   } else loadSeed();
 })();

@@ -93,6 +93,13 @@ export default async function handler(req, res) {
     }
     if (!admin) return send(res, 403, { error: 'admin_only' });
 
+    if (op === 'diag' && method === 'GET') {
+      const out = { storeToken: !!process.env.BLOB_READ_WRITE_TOKEN, write: false, read: false, detail: '' };
+      try { await writeJson('pm/diag.json', { at: Date.now() }); out.write = true; const r = await readJson('pm/diag.json', null); out.read = !!(r && r.at); }
+      catch (e) { out.detail = String((e && e.message) || e).slice(0, 300); }
+      return send(res, 200, out);
+    }
+
     if (op === 'snapshot' && method === 'POST') {
       const body = await rawBody(req);
       if (!body.length) return send(res, 400, { error: 'empty' });
