@@ -72,3 +72,14 @@ about a minute. Stored data is not affected.
 - The page's scripts can be downloaded by anyone with the link. They hold no purchase data;
   data and report layouts are sent only after sign-in.
 - Vercel's free Hobby plan is for non-commercial use.
+
+## What's in this version
+
+- **Filters** across the top of every page: period (financial year, quarter, month, week or custom dates), SPOC, vendor, order type, Family I1, department and project. Panels whose FOCUS export has no such field show the full period, and a note on the page says which ones.
+- **Purchase MIS Reports:** the three levels of the framework (§7) as live pages: Management MIS (monthly), Operational MIS (weekly / monthly) and Strategic & Predictive MIS (quarterly). They follow the filters, and their quality, delivery, credit-movement, item and savings panels fill in as the extra templates are uploaded.
+- **Drill-down Explorer:** Company → I1 → I2 → I3 → I4 → item → vendor → bills, plus PO → GRN → QC once those files are uploaded.
+- **Trends & Year-on-Year:** vendor, SPOC, family and order-type trends by month, a weekly view, this year vs last year, and the price trend for each item.
+- **New report pages for every framework gap:** each sits in its section of the sidebar. A panel says “Needs data” until the template behind it is uploaded.
+- **13 additional-data templates** on the Templates page: Vendor Master, GRN & QC, PO Milestones, Indent Register, Vendor Payables, Item Master, Vendor Evaluation, PO Rate History, Quotation Comparison, Purchase Budget, Material Issues, Stock Ageing by Warehouse, and Logistics & Operations Expenses.
+- Each Vendor Ranking upload keeps that month's credit days, so the month-on-month credit movement builds up on its own.
+- Uploads are stored as the original rows, compressed. That is what lets every page be filtered. Data saved by the earlier version still shows, but you need to upload the FOCUS exports once more to switch on the filters and the new pages.

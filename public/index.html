@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Autocracy Purchase MIS</title>
-<meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="board.css">
 <style>
@@ -73,6 +73,56 @@ table.t td{padding:6px 8px;border-bottom:1px solid #EEF0F2;vertical-align:top}
 #toast{position:fixed;right:20px;bottom:20px;background:#111827;color:#fff;padding:10px 14px;border-radius:8px;font-size:14px;display:none;z-index:60;max-width:460px}
 .muted{color:var(--soft)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#fbar{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;padding-top:6px;border-top:1px solid #EEF0F2;margin-top:2px}
+#fbar:empty{display:none}
+#fbar .fl{display:flex;flex-direction:column;font-size:11.5px;color:var(--soft);gap:2px}
+#fbar select,#fbar input{height:30px;border:1px solid var(--line);border-radius:6px;padding:0 6px;font:inherit;font-size:13px;background:#fff;width:150px}
+#fbar #fPer{width:190px}#fbar #fVen{width:190px}#fbar #fOt{width:105px}#fbar input[type=date]{width:135px}
+.xpage{max-width:1500px}
+.xhd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--yel);padding-bottom:6px;margin-bottom:12px;gap:16px}
+.xhd h1{font-family:'Barlow Condensed',Arial,sans-serif;font-size:30px;margin:0;color:#000;line-height:1}
+.xq{font-size:13.5px;font-style:italic;margin-top:3px;color:#374151}
+.xbr{font-size:12px;color:var(--soft);text-align:right;max-width:420px}
+.xt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.xk{background:#fff;border:1px solid #E1E2E5;border-radius:8px;padding:10px 12px}
+.xk.nd{background:#F7F7F8;border-style:dashed}
+.xl{font-family:'Barlow Condensed',Arial,sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;color:#111}
+.xv{font-family:'Barlow Condensed',Arial,sans-serif;font-weight:700;font-size:28px;line-height:1.1;color:#000}
+.xk.nd .xv{font-size:18px;color:var(--soft)}
+.xs{font-size:12px;color:#374151}
+.xg{display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:12px}
+.xp{background:#fff;border:1px solid #E1E2E5;border-radius:8px;padding:10px 12px;min-width:0}
+.xp.w{grid-column:1/-1}
+.xh{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.xn{background:var(--yel);min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;font-weight:700;font-size:13px;font-family:'Barlow Condensed',Arial,sans-serif}
+.xtt{font-family:'Barlow Condensed',Arial,sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.2px}
+.xtt small{font-family:'Barlow',Arial,sans-serif;font-weight:500;text-transform:none;font-size:12px;color:var(--soft);letter-spacing:0}
+.xsrc{margin-left:auto;font-size:11px;font-weight:600;background:#EEF0F3;border-radius:9px;padding:1px 9px;color:#374151}
+.xtw{overflow-x:auto}
+.xtb{border-collapse:collapse;width:100%;font-size:12.5px}
+.xtb th{text-align:right;background:#F3F4F6;padding:4px 6px;font-weight:600;font-size:11.5px;white-space:nowrap}
+.xtb td{text-align:right;padding:3px 6px;border-bottom:1px solid #EFF0F2;white-space:nowrap}
+.xtb th.l,.xtb td.l{text-align:left}
+.xtb td.l{white-space:normal}
+.xtb tr.ck{cursor:pointer}.xtb tr.ck:hover td{background:#FFF8DD}
+.xtb tr.tot td{font-weight:700;border-top:1.5px solid var(--navy);background:#FAFAF7}
+.xbar{display:inline-block;width:90px;height:8px;background:#ECEDEF;border-radius:2px;position:relative;vertical-align:middle}
+.xbar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
+.xpl{display:inline-block;border-radius:9px;padding:0 8px;font-size:11px;font-weight:600;white-space:nowrap}
+.xpl.ok{background:#E3F1E7;color:#1B5E30}.xpl.warn{background:#FDF0CF;color:#7A4F00}.xpl.bad{background:#F9E1DE;color:#9A2017}
+svg.xc{width:100%;display:block;font-family:Barlow,Arial,sans-serif}
+.xlg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:2px 0 6px}
+.xlg i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px}
+.xneed{background:#F3F4F6;border:1px dashed #9CA3AF;border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.45}
+.xneed a{color:var(--navy);font-weight:600}
+.xbar2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:13px}
+.xbar2 select{height:30px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:13px;padding:0 6px}
+.xbar2 .btn{padding:5px 12px;font-size:13px}
+.xcr{font-size:14px;margin:0 0 10px;padding:7px 10px;background:#fff;border:1px solid #E1E2E5;border-radius:6px}
+.xcr a{color:var(--navy);font-weight:600}
+.xh4{font-family:'Barlow Condensed',Arial,sans-serif;font-size:15px;text-transform:uppercase;margin:12px 0 4px}
+@media (max-width:1100px){#app{grid-template-columns:220px 1fr}.xg{grid-template-columns:1fr}.xhd{flex-wrap:wrap}.xbr{text-align:left}}
+@media (max-width:700px){#app{grid-template-columns:180px 1fr}#fbar select,#fbar input,#fbar #fPer,#fbar #fVen{width:130px}}
 </style>
 </head>
 <body>
@@ -84,6 +134,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid #EEF0F2;vertical-align:top}
       <span class="pillb" id="asof">Loading data…</span>
       <span class="pillb" id="srcs"></span>
       <button class="btn o" id="goUpload">Upload data</button>
+      <div id="fbar"></div>
     </div>
     <div id="view"></div>
   </div>
@@ -91,9 +142,12 @@ table.t td{padding:6px 8px;border-bottom:1px solid #EEF0F2;vertical-align:top}
 <div id="reader"></div>
 <div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="engine.js"></script>
 <script>window.API='/api/app';</script>
+<script src="engine.js"></script>
 <script src="live.js"></script>
+<script src="more.js"></script>
+<script src="more2.js"></script>
+<script src="mis.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

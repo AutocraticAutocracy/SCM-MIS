@@ -39,6 +39,7 @@
         ['PO Value (Rs)', 'n', 1, '887113.21'], ['Received Value (Rs)', 'n', 0, '887112.8'], ['Consumed vs BOM (Rs)', 'n', 0, '6630447.04'], ['Consumed Ad hoc (Rs)', 'n', 0, '2697.72'], ['Total Consumed (Rs)', 'n', 1, '6633144.76'],
         ['Consumed % of PO Value', 'n', 0, '747.7'], ['Purchased less Consumed (Rs)', 'n', 0, '5746031.55'], ['Share of Total PO %', 'n', 0, '0.52'], ['Share of Total Consumed %', 'n', 0, '21.41'], ['Remark', 't', 0, '']] },
     { id: 'STOCK', kind: 'focus', name: 'Purchased vs Consumed', file: 'Purchased_vs_Consumed', heads: ['H01', 'H03', 'H05', 'H11'],
+      keep: ['Item Code', 'Item Name', 'Family I1', 'Item Group', 'Unit', 'Opening Qty', 'Received Qty', 'Received Value (Rs)', 'Consumed vs BOM Value (Rs)', 'Consumed Ad hoc Value (Rs)', 'Total Consumed Qty', 'Total Consumed Value (Rs)', 'Closing Stock Qty', 'Closing Stock Value (Rs)', 'Avg Monthly Use', 'Days of Cover', 'Stock Status'],
       sig: ['Stock Status', 'Days of Cover'],
       cols: [['Sl No', 'n', 0, '1'], ['Item Code', 't', 1, '1BCCHCCP02W1000L60000SS304'], ['Item Name', 't', 1, 'Honeycomb Conveyor with roller chain'], ['Family I1', 't', 1, 'Raw Material Family'], ['Item Group', 't', 0, 'Chains Conveyor Family'], ['Unit', 't', 1, 'MTR'],
         ['Opening Qty', 'n', 0, '66'], ['Received Qty', 'n', 1, '319.5'], ['Received Value (Rs)', 'n', 1, '6567499.79'], ['Consumed vs BOM Qty', 'n', 0, '300.5'], ['Consumed vs BOM Value (Rs)', 'n', 1, '4723269.12'], ['Consumed Ad hoc Qty', 'n', 0, ''],
@@ -51,6 +52,7 @@
         ['Quantity :', 'n', 1, '1'], ['Compared With Rate', 'n', 1, '1267858'], ['Compared With PO', 't', 0, 'POD/25-26/0828'], ['Compared With Date', 'd', 0, '04/09/2025'], ['Compared With Vendor', 't', 0, 'LAXSUS INFRA PRIVATE LIMITED'],
         ['New Rate', 'n', 1, '1428571'], ['Increase %', 'n', 1, '12.68'], ['Extra Cost (Rs)', 'n', 1, '160713'], ['Lowest Earlier Rate', 'n', 1, '1267858'], ['Lowest Rate Vendor', 't', 0, ''], ['Lowest Rate Date', 'd', 0, ''], ['Increase vs Lowest %', 'n', 0, '12.68']] },
     { id: 'REGISTER', kind: 'focus', name: 'Purchase Register', file: 'Purchase_register', heads: ['H01', 'H02', 'H06', 'H10', 'H11'],
+      keep: ['Date', 'Voucher', 'Party', 'BillNo', 'Item', 'Quantity', 'Gross', 'Gross#2', 'Name'],
       sig: ['Voucher', 'Party', 'Bill Date'],
       cols: [['Date', 'd', 1, '02/04/2026'], ['Voucher', 't', 1, 'PVD : PVD/26-27/0001', 'Voucher type before the colon: PVD domestic, PVI import purchase'], ['Party', 't', 1, 'Deepak Ispat'], ['Bill Date', 'd', 0, '02/04/2026'], ['BillNo', 't', 0, 'INV/26-27/135'],
         ['Gross', 'n', 0, '7166.66', 'Bill total'], ['Item', 't', 1, 'ERW Pipe-88.9x4'], ['Quantity', 'n', 1, '106'], ['Rate', 'n', 0, '67.61'], ['Gross', 'n', 1, '7166.66', 'Line value before GST'], ['CGST', 'n', 0, '645'], ['SGST', 'n', 0, '645'], ['IGST', 'n', 0, ''],
@@ -60,7 +62,8 @@
       sig: ['Approval Status', 'Credit Days Effective From'],
       cols: [['Vendor Code', 't', 1, '003-02-01-04-00361'], ['Vendor Name', 't', 1, 'MGB MOTOR AND AUTO AGENCIES PVT LTD'], ['Country', 't', 1, 'India'], ['Approval Status', 't', 1, 'Approved', 'Approved, Conditional, Pending, Blocked'],
         ['Approval Date', 'd', 0, '01/04/2026'], ['Approval Valid Until', 'd', 1, '31/03/2027'], ['Credit Days Agreed', 'n', 1, '45'], ['Credit Days Effective From', 'd', 1, '01/11/2026', 'One row per change keeps the history of credit terms'],
-        ['Developed For Item Code', 't', 0, '', 'Item the new vendor was developed for'], ['Critical Vendor (Y/N)', 't', 0, 'Y']] },
+        ['Developed For Item Code', 't', 0, '', 'Item the new vendor was developed for'], ['Critical Vendor (Y/N)', 't', 0, 'Y'],
+        ['Vendor Created Date', 'd', 0, '15/05/2026'], ['Requested By Department', 't', 0, 'Production'], ['Previous Credit Days', 'n', 0, '30', 'Credit days before this change, if known']] },
     { id: 'QC', kind: 'extra', name: 'GRN and QC Results', file: 'GRN_QC_Results', heads: ['Dashboard', 'H04', 'H07', 'H11'],
       sig: ['Accepted Qty', 'Rejected Qty'],
       cols: [['GRN No', 't', 1, 'MRND/26-27/0002'], ['GRN Date', 'd', 1, '02/04/2026'], ['PO No', 't', 1, 'POD/26-27/0001'], ['Vendor Name', 't', 1, 'Deepak Ispat'], ['SPOC', 't', 0, 'Mallikarjun'], ['Item Code', 't', 1, '1MSHMS#####T0003W1250L6300'],
@@ -70,11 +73,13 @@
       sig: ['Committed Delivery Date', 'PO Date'],
       cols: [['PO No', 't', 1, 'POD/26-27/0001'], ['PO Line', 'n', 0, '1'], ['Vendor Name', 't', 1, 'Deepak Ispat'], ['SPOC', 't', 1, 'Mallikarjun'], ['Item Code', 't', 0, ''], ['Indent No', 't', 0, 'IND/26-27/0001'],
         ['Indent Date', 'd', 0, '28/03/2026'], ['PO Date', 'd', 1, '01/04/2026'], ['Approval Date', 'd', 0, '02/04/2026'], ['Acknowledged Date', 'd', 0, '03/04/2026'], ['Committed Delivery Date', 'd', 1, '10/04/2026'],
-        ['Dispatch Date', 'd', 0, '08/04/2026'], ['GRN Date', 'd', 1, '11/04/2026', 'Blank while the PO is still open'], ['Status', 't', 0, 'Closed', 'Open, Part received, Closed, Cancelled']] },
+        ['Dispatch Date', 'd', 0, '08/04/2026'], ['GRN Date', 'd', 1, '11/04/2026', 'Blank while the PO is still open'], ['Status', 't', 0, 'Closed', 'Open, Part received, Pending approval, Closed, Cancelled'],
+        ['Order Type', 't', 0, 'Domestic', 'Domestic, Import, Capex, Job work'], ['PO Value (Rs)', 'n', 0, '125000'], ['QC Cleared Date', 'd', 0, '12/04/2026'], ['Cancelled Reason', 't', 0, '']] },
     { id: 'INDENT', kind: 'extra', name: 'Indent Register', file: 'Indent_Register', heads: ['H01', 'H03', 'H09'],
       sig: ['Raising Department', 'Consuming Department'],
       cols: [['Indent No', 't', 1, 'IND/26-27/0001'], ['Indent Date', 'd', 1, '28/03/2026'], ['Raising Department', 't', 1, 'Stores'], ['Consuming Department', 't', 1, 'Prod Line-1'], ['Item Code', 't', 1, '1BCCHCCP02W1000L60000SS304'],
-        ['Indent Qty', 'n', 1, '50'], ['Approved Qty', 'n', 0, '50'], ['Purpose', 't', 1, 'Production', 'Stock, Production, Project, Maintenance'], ['Project / MO', 't', 0, 'MO-373'], ['Emergency (Y/N)', 't', 1, 'N'], ['PO No', 't', 0, 'POD/26-27/0001'], ['Status', 't', 0, 'PO raised', 'Pending approval, Approved, PO raised, Cancelled']] },
+        ['Indent Qty', 'n', 1, '50'], ['Approved Qty', 'n', 0, '50'], ['Purpose', 't', 1, 'Production', 'Stock, Production, Project, Maintenance'], ['Project / MO', 't', 0, 'MO-373'], ['Emergency (Y/N)', 't', 1, 'N'], ['PO No', 't', 0, 'POD/26-27/0001'], ['Status', 't', 0, 'PO raised', 'Pending approval, Approved, PO raised, Cancelled'],
+        ['Item Name', 't', 0, 'Honeycomb Conveyor with roller chain'], ['Required By Date', 'd', 0, '15/04/2026'], ['Estimated Value (Rs)', 'n', 0, '250000']] },
     { id: 'PAYABLES', kind: 'extra', name: 'Vendor Payables', file: 'Vendor_Payables', heads: ['H03'],
       sig: ['Invoice Due Date', 'Invoice Amount (Rs)'],
       cols: [['Vendor Name', 't', 1, 'Infra Base Tech Private Limited'], ['Invoice No', 't', 1, 'INV-2231'], ['Invoice Date', 'd', 1, '15/06/2026'], ['Invoice Due Date', 'd', 1, '15/07/2026'], ['Invoice Amount (Rs)', 'n', 1, '2650000'],
@@ -86,7 +91,30 @@
     { id: 'EVAL', kind: 'extra', name: 'Vendor Evaluation', file: 'Vendor_Evaluation', heads: ['H04'],
       sig: ['Quality Score (35)', 'Delivery Score (30)'],
       cols: [['Period', 't', 1, 'Q2 FY 2026-27'], ['Vendor Name', 't', 1, 'Deepak Ispat'], ['SPOC', 't', 0, 'Mallikarjun'], ['Quality Score (35)', 'n', 1, '31'], ['Delivery Score (30)', 'n', 1, '24'], ['Price Score (20)', 'n', 1, '16'],
-        ['Service Score (10)', 'n', 1, '8'], ['Terms Score (5)', 'n', 1, '4'], ['Remarks', 't', 0, '']] }
+        ['Service Score (10)', 'n', 1, '8'], ['Terms Score (5)', 'n', 1, '4'], ['Remarks', 't', 0, '']] },
+    { id: 'PRICEHIST', kind: 'extra', name: 'PO Rate History', file: 'PO_Rate_History', heads: ['H01', 'H04', 'H08', 'H10'],
+      sig: ['Rate (Rs)', 'PO No', 'Item Code', 'PO Date'],
+      cols: [['PO No', 't', 1, 'POD/26-27/0105'], ['PO Date', 'd', 1, '15/04/2026'], ['Order Type', 't', 0, 'Domestic'], ['Vendor', 't', 1, 'LAXSUS INFRA PRIVATE LIMITED'], ['SPOC', 't', 0, 'Surendra Nadh Maddula'],
+        ['Item Code', 't', 1, '6BTNHM005630HP0754WDR0540D'], ['Item Name', 't', 1, 'New Holland 5630'], ['Family I1', 't', 0, 'Trading'], ['Unit', 't', 0, 'NOS'], ['Quantity', 'n', 1, '1'], ['Rate (Rs)', 'n', 1, '1428571', 'Rate in rupees per unit, every PO line (rises and falls)']] },
+    { id: 'QUOTE', kind: 'extra', name: 'Quotation Comparison', file: 'Quotation_Comparison', heads: ['H04', 'H08', 'H10'],
+      sig: ['RFQ No', 'Quoted Rate (Rs)'],
+      cols: [['RFQ No', 't', 1, 'RFQ/26-27/0012'], ['RFQ Date', 'd', 1, '02/05/2026'], ['Item Code', 't', 0, '1MSHMS#####T0003W1250L6300'], ['Item Name', 't', 1, '3 mm standard sheet'], ['Vendor Name', 't', 1, 'Deepak Ispat'], ['SPOC', 't', 0, 'Mallikarjun'],
+        ['Quantity', 'n', 1, '500'], ['First Quoted Rate (Rs)', 'n', 0, '72', 'Opening quote before negotiation'], ['Quoted Rate (Rs)', 'n', 1, '68', 'Final quote'], ['Selected (Y/N)', 't', 1, 'Y'], ['PO No', 't', 0, 'POD/26-27/0140'], ['PO Rate (Rs)', 'n', 0, '68']] },
+    { id: 'BUDGET', kind: 'extra', name: 'Purchase Budget', file: 'Purchase_Budget', heads: ['H09', 'H10'],
+      sig: ['Budget (Rs)'],
+      cols: [['Month', 't', 1, 'Apr-2026', 'Month as Mmm-YYYY'], ['Department', 't', 0, 'Prod Line-1'], ['Family I1', 't', 0, 'Raw Material Family'], ['Project', 't', 0, ''], ['Budget (Rs)', 'n', 1, '15000000']] },
+    { id: 'ISSUES', kind: 'extra', name: 'Material Issues to Production', file: 'Material_Issues', heads: ['H03', 'H12'],
+      sig: ['Issue No', 'Issue Value (Rs)'],
+      cols: [['Issue No', 't', 1, 'ISS/26-27/0101'], ['Issue Date', 'd', 1, '05/04/2026'], ['Item Code', 't', 0, '1BCCHCCP02W1000L60000SS304'], ['Item Name', 't', 1, 'Honeycomb Conveyor with roller chain'], ['Family I1', 't', 0, 'Raw Material Family'],
+        ['Department', 't', 1, 'Prod Line-1'], ['Production Order / MO', 't', 0, 'MO-373'], ['Project', 't', 0, 'BC 2000'], ['Issue Qty', 'n', 1, '12'], ['Issue Value (Rs)', 'n', 1, '186000'], ['Against BOM (Y/N)', 't', 0, 'Y']] },
+    { id: 'STOCKAGE', kind: 'extra', name: 'Stock Ageing by Warehouse', file: 'Stock_Ageing_by_Warehouse', heads: ['H03', 'H11', 'H12'],
+      sig: ['Warehouse', 'Last Receipt Date'],
+      cols: [['Warehouse', 't', 1, 'Main Stores'], ['Item Code', 't', 1, '1BCCHCCP02W1000L60000SS304'], ['Item Name', 't', 0, 'Honeycomb Conveyor with roller chain'], ['Family I1', 't', 0, 'Raw Material Family'],
+        ['Closing Qty', 'n', 1, '118'], ['Closing Value (Rs)', 'n', 1, '3251634.81'], ['Last Receipt Date', 'd', 1, '12/10/2026'], ['Last Issue Date', 'd', 0, '02/11/2026'], ['As Of Date', 'd', 1, '20/11/2026', 'Date of the extract; same on every row']] },
+    { id: 'EXPENSE', kind: 'extra', name: 'Logistics and Operations Expenses', file: 'Logistics_and_Operations_Expenses', heads: ['H10', 'H12'],
+      sig: ['Expense Head', 'Amount (Rs)'],
+      cols: [['Month', 't', 1, 'Apr-2026', 'Month as Mmm-YYYY'], ['Expense Head', 't', 1, 'Freight inward', 'Freight inward, Freight outward, Customs duty, Clearing & forwarding, Packing, Courier, Loading & unloading, Other'],
+        ['Order Type', 't', 0, 'Domestic'], ['Vendor Name', 't', 0, 'VRL Logistics'], ['Reference', 't', 0, 'POD/26-27/0001'], ['Amount (Rs)', 'n', 1, '18500']] }
   ];
 
   // ---------- reading ----------
@@ -172,8 +200,10 @@
       var M = { labels: months, status: months.map(function (m) { var r = mrows.find(function (x) { return txt(x['Month']) === m; }); return txt(r['Month Status']); }) };
       ['domestic', 'import', 'capex', 'job work'].forEach(function (t) { M[t.replace(' ', '')] = months.map(function (m) { return get(m, t, 'PO Value before tax (Rs)'); }); });
       M.all = months.map(function (m, i) { var a = get(m, 'all types', 'PO Value before tax (Rs)'); return a || (M.domestic[i] + M.import[i] + M.capex[i] + M.jobwork[i]); });
-      M.pos = months.map(function (m) { return get(m, 'all types', 'No. of POs'); });
-      M.rcv = months.map(function (m) { return get(m, 'all types', 'Received (MRN) Value (Rs)'); });
+      var anyT = function (m, c) { return get(m, 'all types', c) || ['domestic', 'import', 'capex', 'job work'].reduce(function (a, t) { return a + get(m, t, c); }, 0); };
+      M.pos = months.map(function (m) { return anyT(m, 'No. of POs'); });
+      M.rcv = months.map(function (m) { return anyT(m, 'Received (MRN) Value (Rs)'); });
+      M.ly = months.map(function (m) { return mrows.filter(function (x) { return txt(x['Month']) === m && !/all types/i.test(txt(x['Order Type'])); }).reduce(function (a, x) { var v = num(x['PO Value before tax (Rs)']), c = x['Change vs Same Month Last Year %']; return a + (c == null || c === '' ? 0 : v / (1 + num(c) / 100)); }, 0); });
       S.month = M;
     }
     // ----- domestic vs import -----
@@ -346,8 +376,9 @@
     // ----- extra aggregates for the live report pages -----
     if (D.MONTH) {
       var mr2 = D.MONTH.filter(function (r) { return txt(r['Month']) && /all types/i.test(txt(r['Order Type'])); });
+      var mr3 = D.MONTH.filter(function (r) { return txt(r['Month']) && !/all types/i.test(txt(r['Order Type'])); });
       var lab2 = S.month.labels;
-      var pick = function (c) { return lab2.map(function (m) { var r = mr2.filter(function (x) { return txt(x['Month']) === m; })[0]; return r ? num(r[c]) : 0; }); };
+      var pick = function (c) { return lab2.map(function (m) { var r = mr2.filter(function (x) { return txt(x['Month']) === m; })[0]; return r ? num(r[c]) : sum(mr3.filter(function (x) { return txt(x['Month']) === m; }), function (x) { return num(x[c]); }); }); };
       S.xm = { lines: pick('PO Lines'), vendors: pick('Vendors'), items: pick('Items') };
     }
     if (D.FAMILY) {
@@ -403,6 +434,143 @@
     return S;
   }
 
-  var api = { TEMPLATES: T, readWorkbook: readWorkbook, readSheet: readSheet, build: build, num: num, date: date };
+
+  // ---------- raw store: the uploaded rows, kept so every page can be re-cut by filters ----------
+  function dstr(d) { var p = function (n) { return (n < 10 ? '0' : '') + n; }; return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear(); }
+  function pack(sheets, old) {
+    var out = {}, seen = {};
+    Object.keys(old || {}).forEach(function (k) { out[k] = old[k]; });
+    sheets.forEach(function (s) {
+      if (!s.tpl || !s.rows.length) return;
+      var id = s.tpl.id, base = {}; s.tpl.cols.forEach(function (c) { base[c[0]] = 1; });
+      var h = []; s.rows.forEach(function (o) { Object.keys(o).forEach(function (k) { if (h.indexOf(k) < 0 && base[k.replace(/#\d+$/, '')] && (!s.tpl.keep || s.tpl.keep.indexOf(k) >= 0)) h.push(k); }); });
+      if (!seen[id] || !out[id]) { out[id] = { file: s.file, period: s.period, warnings: s.warnings || [], h: h, r: [] }; seen[id] = 1; }
+      var o = out[id]; h.forEach(function (k) { if (o.h.indexOf(k) < 0) { o.h.push(k); o.r.forEach(function (r) { r.push(null); }); } });
+      s.rows.forEach(function (row) { o.r.push(o.h.map(function (k) { var v = row[k]; if (v instanceof Date) return isNaN(v) ? null : dstr(date(v)); if (v === undefined || v === '') return null; return v; })); });
+      if (o.file !== s.file && o.file.indexOf(s.file) < 0) o.file += ', ' + s.file;
+    });
+    return out;
+  }
+  function unpack(raw) {
+    var byId = {}; T.forEach(function (t) { byId[t.id] = t; });
+    return Object.keys(raw || {}).filter(function (k) { return byId[k]; }).map(function (k) {
+      var x = raw[k]; return { tpl: byId[k], file: x.file, period: x.period, warnings: x.warnings || [], rows: x.r.map(function (r) { var o = {}; x.h.forEach(function (h, i) { o[h] = r[i]; }); return o; }) };
+    });
+  }
+
+  // ---------- reference maps (from the full, unfiltered data) ----------
+  function fam(s) { return txt(s).replace(/ Family$/i, ''); }
+  function maps(sheets) {
+    var D = {}; sheets.forEach(function (s) { if (s.tpl) D[s.tpl.id] = (D[s.tpl.id] || []).concat(s.rows); });
+    var M = { spoc: {}, vname: {}, item: {}, code: {}, grp: {}, country: {} };
+    (D.VENDOR || []).forEach(function (r) { var k = key(r['Vendor Name']); if (!k) return; M.vname[k] = txt(r['Vendor Name']); if (txt(r['SPOC'])) M.spoc[k] = txt(r['SPOC']); });
+    (D.PRICE || []).forEach(function (r) { var k = key(r['Vendor']); if (k && !M.spoc[k] && txt(r['Vendor SPOC'])) M.spoc[k] = txt(r['Vendor SPOC']); var g = txt(r['Immediate Group']); if (g) M.grp[key(g)] = [fam(r['Family I1']), fam(r['Family I2'])]; });
+    var put = function (name, code, f1, f2, g, i4) {
+      var k = key(name); if (!k && !code) return; var o = (k && M.item[k]) || (code && M.code[code]) || {};
+      if (f1 && !o.f1) o.f1 = fam(f1); if (f2 && !o.f2) o.f2 = fam(f2); if (g && !o.g) o.g = fam(g); if (code && !o.c) o.c = code; if (name && !o.n) o.n = txt(name); if (i4 && !o.i4) o.i4 = txt(i4);
+      if (k) M.item[k] = o; if (code) M.code[code] = o;
+    };
+    (D.STOCK || []).forEach(function (r) { put(r['Item Name'], txt(r['Item Code']), r['Family I1'], '', r['Item Group']); });
+    (D.PRICE || []).forEach(function (r) { put(r['Item Name'], txt(r['Item Code']), r['Family I1'], r['Family I2'], r['Immediate Group']); });
+    (D.PRICEHIST || []).forEach(function (r) { put(r['Item Name'], txt(r['Item Code']), r['Family I1']); });
+    (D.IMASTER || []).forEach(function (r) { put(r['Item Name'], txt(r['Item Code']), '', '', '', r['Family I4']); });
+    Object.keys(M.item).forEach(function (k) { var o = M.item[k]; if (!o.f2 && o.g) { var gg = M.grp[key(o.g)] || M.grp[key(o.g + ' Family')]; if (gg) o.f2 = gg[1]; } });
+    (D.VMASTER || []).forEach(function (r) { var k = key(r['Vendor Name']); if (k) M.country[k] = txt(r['Country']); });
+    return M;
+  }
+  function itemOf(M, name, code) { return (code && M.code[txt(code)]) || M.item[key(name)] || null; }
+  function regType(r) { var vt = txt(r['Voucher']).split(':')[0].trim(), nm = txt(r['Name']).toUpperCase(); if (nm === 'CAPEX' && /^(PV|MRN)/.test(vt)) return 'Capex'; if (vt === 'PVD' || vt === 'MRND') return 'Domestic'; if (vt === 'PVI' || vt === 'MRNI') return 'Import'; if (vt === 'JWIN') return 'Job work'; return ''; }
+
+  // ---------- filters ----------
+  // F: {from, to (Date), spoc, vendor, otype, f1, dept, proj}; returns {sheets, used:{tpl:[filters]}, skipped:{tpl:[filters]}}
+  var MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+  function monthOf(v) { var m = txt(v).match(/^([A-Za-z]{3})[a-z]*[\s\-]+(\d{4})/); if (!m || MONTHS[m[1].toLowerCase()] == null) return null; return new Date(+m[2], MONTHS[m[1].toLowerCase()], 1); }
+  var OCOL = { 'Domestic': 'Domestic (Rs)', 'Import': 'Import (Rs)', 'Capex': 'Capex (Rs)', 'Job work': 'Job Work (Rs)' };
+  var FSPEC = {
+    MONTH: { month: 'Month', ot: 'Order Type' }, DOMIMP: { ot: 'Order Type' },
+    VENDOR: { spoc: 'SPOC', ven: 'Vendor Name', otcol: 'Total PO Value before tax (Rs)' },
+    FAMILY: { f1: 'Family I1' }, PROJECT: { proj: 'SubCenter I', otcol: 'Total PO Value before tax (Rs)' }, DEPT: { dept: 'Department', f1: 'Family I1' },
+    STOCK: { f1: 'Family I1' },
+    PRICE: { date: 'PO Date', spoc: 'Vendor SPOC', ven: 'Vendor', ot: 'Order Type', f1: 'Family I1' },
+    REGISTER: { date: 'Date', ven: 'Party', ot: regType, item: 'Item' },
+    VMASTER: { ven: 'Vendor Name', dept: 'Requested By Department' },
+    QC: { date: 'GRN Date', spoc: 'SPOC', ven: 'Vendor Name', item: 'Item Name', code: 'Item Code' },
+    MILESTONE: { date: 'PO Date', spoc: 'SPOC', ven: 'Vendor Name', ot: 'Order Type', code: 'Item Code' },
+    INDENT: { date: 'Indent Date', dept: 'Consuming Department', proj: 'Project / MO', code: 'Item Code', item: 'Item Name' },
+    PAYABLES: { date: 'Invoice Date', ven: 'Vendor Name' },
+    IMASTER: { date: 'Item Created Date', dept: 'Requesting Department', code: 'Item Code', item: 'Item Name' },
+    EVAL: { spoc: 'SPOC', ven: 'Vendor Name' },
+    PRICEHIST: { date: 'PO Date', spoc: 'SPOC', ven: 'Vendor', ot: 'Order Type', f1: 'Family I1', code: 'Item Code', item: 'Item Name' },
+    QUOTE: { date: 'RFQ Date', spoc: 'SPOC', ven: 'Vendor Name', code: 'Item Code', item: 'Item Name' },
+    BUDGET: { month: 'Month', dept: 'Department', f1: 'Family I1', proj: 'Project' },
+    ISSUES: { date: 'Issue Date', dept: 'Department', proj: 'Project', f1: 'Family I1', code: 'Item Code', item: 'Item Name' },
+    STOCKAGE: { f1: 'Family I1', code: 'Item Code', item: 'Item Name' },
+    EXPENSE: { month: 'Month', ven: 'Vendor Name', ot: 'Order Type' }
+  };
+  var FNAMES = { period: 'period', spoc: 'SPOC', ven: 'vendor', ot: 'order type', f1: 'family', dept: 'department', proj: 'project' };
+  function active(F) { var a = []; if (F.from || F.to) a.push('period'); ['spoc', 'ven', 'ot', 'f1', 'dept', 'proj'].forEach(function (k) { if (F[k]) a.push(k); }); return a; }
+  function filter(sheets, F, M) {
+    M = M || maps(sheets); var act = active(F), used = {}, skipped = {};
+    if (!act.length) return { sheets: sheets, used: used, skipped: skipped, active: act };
+    var from = F.from ? +F.from : -Infinity, to = F.to ? +F.to + 864e5 - 1 : Infinity;
+    var out = sheets.map(function (s) {
+      if (!s.tpl) return s; var sp = FSPEC[s.tpl.id] || {}, id = s.tpl.id, u = used[id] = [], sk = skipped[id] = [];
+      var tests = [];
+      act.forEach(function (f) {
+        if (f === 'period') {
+          if (sp.date) tests.push(function (r) { var d = date(r[sp.date]); return d && +d >= from && +d <= to; });
+          else if (sp.month) tests.push(function (r) { var m = monthOf(r[sp.month]); if (!m) return false; var e = new Date(m.getFullYear(), m.getMonth() + 1, 0, 23, 59); return +m <= to && +e >= from; });
+          else { sk.push(f); return; }
+        } else if (f === 'spoc') {
+          if (!sp.spoc && !sp.ven) { sk.push(f); return; }
+          var want = key(F.spoc); tests.push(function (r) { var s0 = sp.spoc ? txt(r[sp.spoc]) : ''; if (!s0 && sp.ven) s0 = M.spoc[key(r[sp.ven])] || ''; return key(s0) === want; });
+        } else if (f === 'ven') {
+          if (!sp.ven) { sk.push(f); return; }
+          var wv = key(F.ven); tests.push(function (r) { return key(r[sp.ven]) === wv; });
+        } else if (f === 'ot') {
+          if (sp.otcol) { tests.push(function (r) { return num(r[OCOL[F.ot]]) > 0; }); }
+          else if (typeof sp.ot === 'function') tests.push(function (r) { return sp.ot(r) === F.ot; });
+          else if (sp.ot) tests.push(function (r) { return key(r[sp.ot]) === key(F.ot); });
+          else { sk.push(f); return; }
+        } else if (f === 'f1') {
+          var wf = key(fam(F.f1));
+          if (sp.f1) tests.push(function (r) { var v = txt(r[sp.f1]); if (!v && (sp.item || sp.code)) { var it = itemOf(M, r[sp.item], r[sp.code]); v = it && it.f1; } return key(fam(v)) === wf; });
+          else if (sp.item || sp.code) tests.push(function (r) { var it = itemOf(M, r[sp.item], r[sp.code]); return !!it && key(it.f1) === wf; });
+          else { sk.push(f); return; }
+        } else if (f === 'dept') {
+          if (!sp.dept) { sk.push(f); return; } var wd = key(F.dept); tests.push(function (r) { return key(r[sp.dept]) === wd; });
+        } else if (f === 'proj') {
+          if (!sp.proj) { sk.push(f); return; } var wp = key(F.proj); tests.push(function (r) { return key(r[sp.proj]) === wp; });
+        }
+        u.push(f);
+      });
+      var rows = s.rows.filter(function (r) { for (var i = 0; i < tests.length; i++) if (!tests[i](r)) return false; return true; });
+      if (F.ot && sp.otcol) { var oc = OCOL[F.ot]; rows = rows.map(function (r) { var o = {}; Object.keys(r).forEach(function (k) { o[k] = r[k]; }); Object.keys(OCOL).forEach(function (t) { if (OCOL[t] !== oc) o[OCOL[t]] = null; }); o[sp.otcol] = num(r[oc]); return o; }); }
+      if (F.ot && (id === 'MONTH' || id === 'DOMIMP')) rows = rows.filter(function (r) { return !/^(all types|total)$/i.test(txt(r['Order Type'])); });
+      return { tpl: s.tpl, file: s.file, period: s.period, warnings: s.warnings, rows: rows };
+    });
+    return { sheets: out, used: used, skipped: skipped, active: act };
+  }
+  // values offered in the filter bar
+  function options(sheets) {
+    var D = {}; sheets.forEach(function (s) { if (s.tpl) D[s.tpl.id] = (D[s.tpl.id] || []).concat(s.rows); });
+    var uniq = function (a) { var o = {}, r = []; a.forEach(function (x) { x = txt(x); if (x && !o[key(x)]) { o[key(x)] = 1; r.push(x); } }); return r; };
+    var V = (D.VENDOR || []).slice().sort(function (a, b) { return num(b['Total PO Value before tax (Rs)']) - num(a['Total PO Value before tax (Rs)']); });
+    var dates = []; (D.REGISTER || []).concat(D.PRICE || []).forEach(function (r) { var d = date(r['Date'] != null ? r['Date'] : r['PO Date']); if (d) dates.push(+d); });
+    (D.MONTH || []).forEach(function (r) { var m = monthOf(r['Month']); if (m) { dates.push(+m); dates.push(+new Date(m.getFullYear(), m.getMonth() + 1, 0)); } });
+    ['QC', 'MILESTONE', 'INDENT', 'PRICEHIST', 'ISSUES'].forEach(function (k) { var c = FSPEC[k].date; (D[k] || []).forEach(function (r) { var d = date(r[c]); if (d) dates.push(+d); }); });
+    var mn = dates.length ? Math.min.apply(null, dates) : null, mx = dates.length ? Math.max.apply(null, dates) : null;
+    return {
+      spoc: uniq(V.map(function (r) { return r['SPOC']; })).filter(function (x) { return !/^\(?no spoc/i.test(x); }).sort(),
+      ven: uniq(V.map(function (r) { return r['Vendor Name']; })).filter(function (x) { return x !== 'GRIR'; }),
+      f1: uniq((D.FAMILY || []).filter(function (r) { return txt(r['Level']) === 'I1'; }).map(function (r) { return fam(r['Family I1']); })),
+      dept: uniq((D.DEPT || []).map(function (r) { return r['Department']; }).concat((D.INDENT || []).map(function (r) { return r['Consuming Department']; }))).sort(),
+      proj: uniq((D.PROJECT || []).map(function (r) { return r['SubCenter I']; })),
+      ot: ['Domestic', 'Import', 'Capex', 'Job work'],
+      min: mn ? new Date(mn) : null, max: mx ? new Date(mx) : null
+    };
+  }
+
+  var api = { TEMPLATES: T, pack: pack, unpack: unpack, maps: maps, itemOf: itemOf, regType: regType, filter: filter, options: options, FSPEC: FSPEC, FNAMES: FNAMES, monthOf: monthOf, key: key, txt: txt, iso: iso, fam: fam, mlabel: mlabel, median: median, groupBy: groupBy, readWorkbook: readWorkbook, readSheet: readSheet, build: build, num: num, date: date };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PMIS = api;
 })(typeof window !== 'undefined' ? window : globalThis);

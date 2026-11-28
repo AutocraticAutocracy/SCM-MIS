@@ -5,32 +5,50 @@
   var NAVY = '#14213D', YEL = '#F2B705', RED = '#B3261E', GREY = '#8A8F99';
 
   // ---------------- pages ----------------
-  var SECTIONS = ['Overview', 'Purchase Analysis', 'Vendors & SPOC', 'Credit & Consumption', 'Vendor Performance', 'Price & Control', 'Risk', 'Admin'];
+  var SECTIONS = ['Overview', 'Purchase MIS Reports', 'Explore', 'Purchase Analysis', 'Vendors & SPOC', 'Credit & Consumption', 'Vendor Performance', 'Price & Control', 'Risk', 'Stores & Logistics', 'Admin'];
   var PAGES = [
     { id: 'home', file: 'PM00', sec: 0, hc: 'Dashboard', t: 'Management Dashboard', live: true },
-    { id: 'pm01', file: 'PM01', sec: 1, hc: 'H01', t: 'Spend by Category & Family', stage: 2 },
-    { id: 'pm02', file: 'PM02', sec: 1, hc: 'H01', t: 'Trend, Items & Purpose', stage: 2 },
-    { id: 'pm03', file: 'PM03', sec: 2, hc: 'H02', t: 'Vendor Contribution & Concentration', stage: 2 },
-    { id: 'pm04', file: 'PM04', sec: 2, hc: 'H02', t: 'Domestic vs Import Sourcing', stage: 2 },
-    { id: 'pm05', file: 'PM05', sec: 2, hc: 'H02', t: 'SPOC Procurement Portfolio', stage: 2 },
-    { id: 'pm06', file: 'PM06', sec: 3, hc: 'H03', t: 'Funding of Purchases', stage: 2 },
-    { id: 'pm07', file: 'PM07', sec: 3, hc: 'H03', t: 'Purchase vs Consumption', stage: 2 },
-    { id: 'pm08', file: 'PM08', sec: 4, hc: 'H04', t: 'Vendor Scorecard', stage: 3 },
-    { id: 'pm09', file: 'PM09', sec: 4, hc: 'H05', t: 'Vendor & Item Development', stage: 3 },
-    { id: 'pm10', file: 'PM10', sec: 4, hc: 'H06', t: 'Credit Growth & Supply Risk', stage: 3 },
-    { id: 'pm11', file: 'PM11', sec: 4, hc: 'H07', t: 'Delivery & Quality', stage: 3 },
-    { id: 'pm12', file: 'PM12', sec: 5, hc: 'H08', t: 'Price Escalation & Savings', stage: 3 },
-    { id: 'pm13', file: 'PM13', sec: 5, hc: 'H09', t: 'Purchase Planning & Control', stage: 4 },
-    { id: 'pm14', file: 'PM14', sec: 5, hc: 'H10', t: 'Process Efficiency & Savings', stage: 4 },
-    { id: 'pm15', file: 'PM15', sec: 6, hc: 'H11', t: 'Procurement Risk Dashboard', stage: 4 },
-    { id: 'upload', sec: 7, t: 'Upload & data health', tool: true },
-    { id: 'templates', sec: 7, t: 'Templates', tool: true },
-    { id: 'catalogue', file: 'PM16', sec: 7, hc: '', t: 'Report Catalogue & Data Readiness', stage: 4 }
+    { id: 'mis1', mis: 1, sec: 1, t: 'Management MIS', src: ['MONTH', 'FAMILY', 'DOMIMP', 'VENDOR', 'STOCK', 'PRICE', 'REGISTER', 'QC', 'MILESTONE'] },
+    { id: 'mis2', mis: 2, sec: 1, t: 'Operational MIS', src: ['VENDOR', 'PRICE', 'PROJECT', 'STOCK', 'MILESTONE', 'QC', 'IMASTER', 'VMASTER', 'STOCKAGE'] },
+    { id: 'mis3', mis: 3, sec: 1, t: 'Strategic & Predictive MIS', src: ['REGISTER', 'VENDOR', 'PRICE', 'STOCK', 'PROJECT', 'QUOTE', 'BUDGET', 'QC', 'MILESTONE'] },
+    { id: 'explore', sec: 2, x: true, t: 'Drill-down Explorer', src: ['REGISTER', 'MILESTONE', 'QC'] },
+    { id: 'trends', sec: 2, x: true, t: 'Trends & Year-on-Year', src: ['REGISTER', 'MONTH', 'FAMILY', 'PRICEHIST'] },
+    { id: 'pm01', file: 'PM01', sec: 3, hc: 'H01', t: 'Spend by Category & Family' },
+    { id: 'pm02', file: 'PM02', sec: 3, hc: 'H01', t: 'Trend, Items & Purpose' },
+    { id: 'pa3', sec: 3, x: true, hc: 'H01', t: 'Items, Demand & Planning Mix', src: ['REGISTER', 'IMASTER', 'INDENT'] },
+    { id: 'pm03', file: 'PM03', sec: 4, hc: 'H02', t: 'Vendor Contribution & Concentration' },
+    { id: 'pm04', file: 'PM04', sec: 4, hc: 'H02', t: 'Domestic vs Import Sourcing' },
+    { id: 'pm05', file: 'PM05', sec: 4, hc: 'H02', t: 'SPOC Procurement Portfolio' },
+    { id: 'vs4', sec: 4, x: true, hc: 'H02', t: 'SPOC Detail, Countries & Imports', src: ['REGISTER', 'VENDOR', 'QC', 'MILESTONE', 'VMASTER', 'INDENT'] },
+    { id: 'pm06', file: 'PM06', sec: 5, hc: 'H03', t: 'Funding of Purchases' },
+    { id: 'pm07', file: 'PM07', sec: 5, hc: 'H03', t: 'Purchase vs Consumption' },
+    { id: 'cc3', sec: 5, x: true, hc: 'H03', t: 'Payables, Credit Use & Stock Ageing', src: ['PAYABLES', 'VMASTER', 'VENDOR', 'STOCKAGE', 'ISSUES', 'INDENT'] },
+    { id: 'pm08', file: 'PM08', sec: 6, hc: 'H04', t: 'Vendor Scorecard' },
+    { id: 'vp5', sec: 6, x: true, hc: 'H04', t: 'Quality, Delivery & Computed Scorecard', src: ['QC', 'MILESTONE', 'QUOTE', 'PRICE', 'VENDOR', 'EVAL'] },
+    { id: 'pm09', file: 'PM09', sec: 6, hc: 'H05', t: 'Vendor & Item Development' },
+    { id: 'pm10', file: 'PM10', sec: 6, hc: 'H06', t: 'Credit Growth & Supply Risk' },
+    { id: 'vp6', sec: 6, x: true, hc: 'H05', t: 'Vendor Onboarding & Credit Movement', src: ['VENDOR', 'VMASTER', 'IMASTER'] },
+    { id: 'pm11', file: 'PM11', sec: 6, hc: 'H07', t: 'Delivery & Quality' },
+    { id: 'pm12', file: 'PM12', sec: 7, hc: 'H08', t: 'Price Escalation & Savings' },
+    { id: 'pc4', sec: 7, x: true, hc: 'H08', t: 'Price History, Reductions & Quotations', src: ['REGISTER', 'PRICEHIST', 'QUOTE'] },
+    { id: 'pm13', file: 'PM13', sec: 7, hc: 'H09', t: 'Purchase Planning & Control' },
+    { id: 'pc5', sec: 7, x: true, hc: 'H09', t: 'Indents, Approvals, PO Ageing & Budget', src: ['INDENT', 'MILESTONE', 'PROJECT', 'BUDGET', 'MONTH'] },
+    { id: 'pm14', file: 'PM14', sec: 7, hc: 'H10', t: 'Process Efficiency & Savings' },
+    { id: 'pc6', sec: 7, x: true, hc: 'H10', t: 'Cycle Time, Savings & Freight', src: ['MILESTONE', 'QUOTE', 'REGISTER', 'PRICEHIST', 'BUDGET', 'EXPENSE'] },
+    { id: 'pm15', file: 'PM15', sec: 8, hc: 'H11', t: 'Procurement Risk Dashboard' },
+    { id: 'rk2', sec: 8, x: true, hc: 'H11', t: 'Risks, KPIs & Alerts – Full Register', src: ['VENDOR', 'DOMIMP', 'PRICE', 'STOCK', 'REGISTER', 'QC', 'MILESTONE', 'VMASTER'] },
+    { id: 'st1', sec: 9, x: true, hc: 'H12', t: 'Stock by Warehouse, Receipts & Issues', src: ['STOCKAGE', 'ISSUES', 'REGISTER', 'STOCK'] },
+    { id: 'st2', sec: 9, x: true, hc: 'H12', t: 'Logistics & Operations Expenses', src: ['REGISTER', 'EXPENSE'] },
+    { id: 'upload', sec: 10, t: 'Upload & data health', tool: true },
+    { id: 'templates', sec: 10, t: 'Templates', tool: true },
+    { id: 'catalogue', file: 'PM16', sec: 10, hc: '', t: 'Report Catalogue & Data Readiness', stage: 4 }
   ];
   var byId = {}; PAGES.forEach(function (p) { byId[p.id] = p; });
 
   // ---------------- state ----------------
   var CANEDIT = null, S = null, META = { label: 'Loading…', id: null, seed: true }, DB = null, DL = null, CANWRITE = false, PENDING = null;
+  var SNAP = null, SH = null, MAPS = null, OPTS = null, FLT = null, FULLD = null, SRC = null;
+  var F = (function () { try { var o = JSON.parse(sessionStorage.getItem('pmis.f') || '{}'); if (o.from) o.from = new Date(o.from); if (o.to) o.to = new Date(o.to); return o; } catch (e) { return {}; } })();
   var boardCache = {};
 
   // ---------------- format ----------------
@@ -63,7 +81,9 @@
     if (!(+m[1] === 1 && +m[2] === 4)) return (+m[1]) + ' ' + MON[+m[2] - 1] + ' ' + m[3] + ' – ' + (+m[4]) + ' ' + MON[+m[5] - 1] + ' ' + m[6];
     return 'FY ' + fy + '-' + String(fy + 1).slice(2) + ', ' + (+m[1]) + ' ' + MON[+m[2] - 1] + ' – ' + (+m[4]) + ' ' + MON[+m[5] - 1] + ' ' + m[6];
   }
-  function mainPeriod() { var s = S && S.sources || {}; return periodOf(s.MONTH || s.VENDOR || s.PROJECT || s.STOCK || {}); }
+  function mainPeriod() { if (F.from || F.to) return fDate(F.from) + ' – ' + fDate(F.to) + ' (filtered)'; var s = S && S.sources || {}; return periodOf(s.MONTH || s.VENDOR || s.PROJECT || s.STOCK || {}); }
+  var MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function fDate(d) { return d ? d.getDate() + ' ' + MONS[d.getMonth()] + ' ' + d.getFullYear() : '…'; }
 
   // ---------------- nav & routing ----------------
   function navOpen() { try { return JSON.parse(localStorage.getItem('pmis.nav') || '{}'); } catch (e) { return {}; } }
@@ -92,6 +112,7 @@
     if (!S && !p.tool) { v.innerHTML = '<div class="banner info">Loading the latest data…</div>'; return; }
     if (id === 'upload') return renderUpload(v);
     if (id === 'templates') return renderTemplates(v);
+    if (p.x) { renderX(v, p); document.getElementById('main').scrollTop = 0; return; }
     renderBoard(v, p);
     document.getElementById('main').scrollTop = 0;
   }
@@ -110,15 +131,16 @@
     var top = document.createElement('div'); v.appendChild(top);
     var miss = p.hc ? E.TEMPLATES.filter(function (t) { return t.kind === 'focus' && t.heads.indexOf(p.hc) >= 0 && !(S.have && S.have[t.id]); }).map(function (t) { return t.name; }) : [];
     if (miss.length) top.innerHTML = '<div class="banner warn">Some figures on this page need ' + esc(miss.join(', ')) + '. Upload it on the Upload & data health page.</div>';
+    top.insertAdjacentHTML('beforeend', filterNote(p.src ? p.src : p.hc ? E.TEMPLATES.filter(function (t) { return t.heads.indexOf(p.hc) >= 0; }).map(function (t) { return t.id; }) : Object.keys(S.have || {})));
     var wrap = document.createElement('div'); wrap.className = 'bwrap'; v.appendChild(wrap);
-    getBoard(p.file).then(function (html) {
+    (p.mis ? new Promise(function (ok) { ok(PMMIS.build(p.mis, makeCtx(v, p))); }) : getBoard(p.file)).then(function (html) {
       var b = document.createElement('div'); b.className = 'pmr'; b.innerHTML = html; wrap.appendChild(b);
       var stl = b.querySelector('.st'); if (stl) stl.textContent = stl.textContent.replace(/^PM \d\d\s*·\s*/, '').replace(/^Head \d\d(-[A-Z])?\s*·\s*/, '').replace(/reports? [0-9A-Z.–\-]+\s*·\s*/, '');
       var ttl = b.querySelector('h1.t'); if (ttl) ttl.textContent = p.t;
       cleanCodes(b);
       try {
         if (p.id === 'home') liveHome(b);
-        else if (window.PMLIVE && PMLIVE.pages[p.id]) PMLIVE.pages[p.id](b, S);
+        else if (!p.mis && window.PMLIVE && PMLIVE.pages[p.id]) PMLIVE.pages[p.id](b, S);
       } catch (err) { if (window.console) console.error(err); top.innerHTML = '<div class="banner warn">Some panels on this page could not be refreshed from the current data and show the 20 Nov figures.</div>'; }
       var per = mainPeriod();
       if (p.id !== 'catalogue') {
@@ -126,7 +148,7 @@
         var fts = b.querySelectorAll('.ft span'); if (fts.length > 1 && p.id !== 'home') fts[fts.length - 1].textContent = 'Data: ' + META.label + (per ? ' · ' + per : '');
       }
       fit(wrap);
-    }).catch(function () { wrap.innerHTML = '<div class="banner warn" style="margin:12px">This page could not be loaded. Reload to try again.</div>'; wrap.style.height = 'auto'; });
+    }).catch(function (err) { if (window.console) console.error(err); wrap.innerHTML = '<div class="banner warn" style="margin:12px">This page could not be loaded. Reload to try again.</div>'; wrap.style.height = 'auto'; });
   }
   window.addEventListener('resize', function () { document.querySelectorAll('.bwrap').forEach(fit); });
 
@@ -143,6 +165,80 @@
     var out = [];
     E.TEMPLATES.forEach(function (t) { if (t.heads.indexOf(hc) >= 0 && !(S.have && S.have[t.id])) out.push(t.name); });
     return out;
+  }
+
+
+  // ---------------- filters ----------------
+  function byTpl(sheets) { var o = {}; (sheets || []).forEach(function (s) { if (s.tpl) o[s.tpl.id] = (o[s.tpl.id] || []).concat(s.rows); }); return o; }
+  function srcOf(sheets) { var o = {}; (sheets || []).forEach(function (s) { if (!s.tpl) return; var x = o[s.tpl.id]; o[s.tpl.id] = { file: x ? x.file : s.file, period: s.period, rows: (x ? x.rows : 0) + s.rows.length, warnings: s.warnings || [] }; }); return o; }
+  function rebuild() {
+    if (!SH) return;
+    var r = E.filter(SH, F, MAPS); FLT = r;
+    var s2 = E.build(r.sheets); s2.D = byTpl(r.sheets); s2.sources = SRC; s2.have = {}; Object.keys(FULLD).forEach(function (k) { s2.have[k] = true; }); s2.credHist = SNAP.credHist || {};
+    S = s2;
+  }
+  function filterNote(ids) {
+    if (!FLT || !FLT.active || !FLT.active.length) return '';
+    var nm = function (id) { var t = E.TEMPLATES.filter(function (x) { return x.id === id; })[0]; return t ? t.name.replace(/^Purchase Summary – /, '') : id; };
+    var by = {}; ids.forEach(function (id) { (FLT.skipped[id] || []).forEach(function (f) { (by[f] = by[f] || []).push(nm(id)); }); });
+    var keys = Object.keys(by); if (!keys.length) return '<div class="banner ok" style="padding:7px 12px">Filters apply to every panel on this page.</div>';
+    return '<div class="banner info" style="padding:7px 12px">Filters are on. ' + keys.map(function (f) { return 'Not split by ' + esc(E.FNAMES[f]) + ' in FOCUS, so shown in full: ' + esc(by[f].join(', ')) + '.'; }).join(' ') + '</div>';
+  }
+  function fyOf(d) { return d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1; }
+  function periodOpts() {
+    var o = [['all', 'All data']]; if (!OPTS || !OPTS.min) return o;
+    var mn = OPTS.min, mx = OPTS.max, y;
+    for (y = fyOf(mn); y <= fyOf(mx); y++) o.push(['fy:' + y, 'FY ' + y + '-' + String(y + 1).slice(2)]);
+    for (y = fyOf(mn); y <= fyOf(mx); y++) for (var q = 1; q <= 4; q++) { var a = new Date(y, 3 + (q - 1) * 3, 1), b = new Date(y, 6 + (q - 1) * 3, 0); if (b < mn || a > mx) continue; o.push(['q:' + y + ':' + q, 'Q' + q + ' FY' + String(y).slice(2) + '-' + String(y + 1).slice(2) + ' (' + MONS[a.getMonth()] + '–' + MONS[b.getMonth()] + ')']); }
+    for (var d = new Date(mn.getFullYear(), mn.getMonth(), 1); d <= mx; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) o.push(['m:' + d.getFullYear() + ':' + d.getMonth(), MONS[d.getMonth()] + ' ' + d.getFullYear()]);
+    var w = new Date(mx.getFullYear(), mx.getMonth(), mx.getDate()); w.setDate(w.getDate() - ((w.getDay() + 6) % 7));
+    for (var i = 0; i < 12; i++) { var ws = new Date(w.getFullYear(), w.getMonth(), w.getDate() - 7 * i); if (ws < mn) break; o.push(['w:' + ws.getFullYear() + ':' + ws.getMonth() + ':' + ws.getDate(), 'Week of ' + ws.getDate() + ' ' + MONS[ws.getMonth()] + ' ' + ws.getFullYear()]); }
+    o.push(['custom', 'Custom dates…']); return o;
+  }
+  function periodRange(k) {
+    var p = k.split(':');
+    if (p[0] === 'fy') return [new Date(+p[1], 3, 1), new Date(+p[1] + 1, 2, 31)];
+    if (p[0] === 'q') { var y = +p[1], q = +p[2]; return [new Date(y, 3 + (q - 1) * 3, 1), new Date(y, 6 + (q - 1) * 3, 0)]; }
+    if (p[0] === 'm') return [new Date(+p[1], +p[2], 1), new Date(+p[1], +p[2] + 1, 0)];
+    if (p[0] === 'w') { var a = new Date(+p[1], +p[2], +p[3]); return [a, new Date(+p[1], +p[2], +p[3] + 6)]; }
+    return [null, null];
+  }
+  function isoD(d) { return d ? d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) : ''; }
+  function buildFilterBar() {
+    var el = document.getElementById('fbar'); if (!el) return;
+    if (!SH) { el.innerHTML = S && !S.empty ? '<span class="muted" style="font-size:13px">Filters need the data saved in the new format: upload the FOCUS exports once more on Upload & data health.</span>' : ''; return; }
+    var sel = function (id, label, list, cur) { return '<label class="fl"><span>' + label + '</span><select id="' + id + '"><option value="">All</option>' + list.map(function (x) { return '<option' + (x === cur ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></label>'; };
+    var po = periodOpts(), pk = F.pk || 'all';
+    var h = '<label class="fl"><span>Period</span><select id="fPer">' + po.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === pk ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>';
+    if (pk === 'custom') h += '<label class="fl"><span>From</span><input type="date" id="fFrom" value="' + isoD(F.from) + '"></label><label class="fl"><span>To</span><input type="date" id="fTo" value="' + isoD(F.to) + '"></label>';
+    h += sel('fSpoc', 'SPOC', OPTS.spoc, F.spoc) + '<label class="fl"><span>Vendor</span><input id="fVen" list="fVenL" placeholder="All" value="' + esc(F.ven || '') + '"><datalist id="fVenL">' + OPTS.ven.map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist></label>' +
+      sel('fOt', 'Order type', OPTS.ot, F.ot) + sel('fF1', 'Family I1', OPTS.f1, F.f1) + sel('fDept', 'Department', OPTS.dept, F.dept) + sel('fProj', 'Project', OPTS.proj, F.proj);
+    var on = E.filter ? (F.from || F.to || F.spoc || F.ven || F.ot || F.f1 || F.dept || F.proj) : false;
+    h += '<button class="btn o" id="fClr"' + (on ? '' : ' disabled') + ' style="padding:5px 12px;font-size:13px">Clear filters</button>';
+    el.innerHTML = h;
+    var apply = function () { try { sessionStorage.setItem('pmis.f', JSON.stringify(F)); } catch (e) { } rebuild(); buildFilterBar(); route(); };
+    el.querySelector('#fPer').onchange = function (e) { var k = e.target.value; F.pk = k; if (k === 'custom') { F.from = F.from || OPTS.min; F.to = F.to || OPTS.max; } else { var r = periodRange(k); F.from = r[0]; F.to = r[1]; } apply(); };
+    var ff = el.querySelector('#fFrom'), ft = el.querySelector('#fTo');
+    if (ff) ff.onchange = function () { F.from = ff.value ? new Date(ff.value + 'T00:00:00') : null; apply(); };
+    if (ft) ft.onchange = function () { F.to = ft.value ? new Date(ft.value + 'T00:00:00') : null; apply(); };
+    [['fSpoc', 'spoc'], ['fOt', 'ot'], ['fF1', 'f1'], ['fDept', 'dept'], ['fProj', 'proj']].forEach(function (x) { el.querySelector('#' + x[0]).onchange = function (e) { F[x[1]] = e.target.value || ''; apply(); }; });
+    el.querySelector('#fVen').onchange = function (e) { var v = e.target.value.trim(); if (v && OPTS.ven.indexOf(v) < 0) { var m = OPTS.ven.filter(function (x) { return x.toLowerCase().indexOf(v.toLowerCase()) >= 0; })[0]; if (m) v = m; else { toast('No vendor matches “' + v + '”.'); e.target.value = F.ven || ''; return; } } F.ven = v; apply(); };
+    el.querySelector('#fClr').onclick = function () { F = {}; apply(); };
+  }
+
+  // ---------------- native report pages ----------------
+  function renderX(v, p) {
+    if (S && S.empty) { v.innerHTML = '<div class="card" style="max-width:720px;margin:6vh auto;padding:26px"><h2 class="sec" style="margin-top:0">No data loaded yet</h2><p class="lead" style="margin:0">Upload the FOCUS exports on the Upload & data health page.</p></div>'; return; }
+    var top = document.createElement('div'); v.appendChild(top);
+    if (!SH) top.innerHTML = '<div class="banner warn">This saved upload is in the earlier format, so this page and the filters cannot read it. Upload the FOCUS exports once more to switch them on.</div>';
+    top.insertAdjacentHTML('beforeend', filterNote(p.src || []));
+    var ctx = makeCtx(v, p);
+    try { PMMORE.pages[p.id](v, ctx); } catch (err) { if (window.console) console.error(err); v.insertAdjacentHTML('beforeend', '<div class="banner warn">This page could not be built from the current data (' + esc(String(err && err.message || err)) + ').</div>'); }
+  }
+  function makeCtx(v, p) {
+    return { S: S, D: S.D || {}, M: MAPS || { spoc: {}, item: {}, code: {}, grp: {}, country: {}, vname: {} }, credHist: S.credHist || {}, label: META.label + (mainPeriod() ? ' · ' + mainPeriod() : ''), metrics: metrics,
+      has: function (id) { return !!(FULLD && FULLD[id] && FULLD[id].length); },
+      rerender: function () { var m = document.getElementById('main'), sc = m.scrollTop; v.innerHTML = ''; renderX(v, p); m.scrollTop = sc; } };
   }
 
   // ---------------- PM 00 live ----------------
@@ -323,7 +419,10 @@
 
   // ---------------- data loading / saving ----------------
   function setS(s, meta) {
-    S = s; META = meta;
+    META = meta;
+    if (s && s.raw) { SNAP = s; SH = E.unpack(s.raw); MAPS = E.maps(SH); OPTS = E.options(SH); FULLD = byTpl(SH); SRC = srcOf(SH); rebuild(); }
+    else { SNAP = null; SH = null; MAPS = null; OPTS = null; FLT = null; FULLD = {}; SRC = null; S = s; S.D = {}; }
+    buildFilterBar();
     document.getElementById('asof').innerHTML = 'Data: <b>' + esc(meta.label) + '</b>';
     var n = 0, f = 0; E.TEMPLATES.forEach(function (t) { if (t.kind === 'focus') { f++; if (S.have && S.have[t.id]) n++; } });
     var x = 0, xt = 0; E.TEMPLATES.forEach(function (t) { if (t.kind === 'extra') { xt++; if (S.have && S.have[t.id]) x++; } });
@@ -331,7 +430,7 @@
     route();
   }
   function loadSeed(note) {
-    return fetch('seed.json').then(function (r) { return r.json(); }).then(function (s) { setS(s, { label: 'FOCUS exports to 20 Nov 2026 (starting data)', seed: true, id: null }); if (note) toast(note, 7000); });
+    return fetch('seed.txt').then(function (r) { if (!r.ok) throw new Error('seed'); return r.text(); }).then(function (t) { t = t.trim(); return t.charAt(0) === '{' ? t : gunzip(unb64(t)); }).then(function (t) { return JSON.parse(t); }).then(function (s) { setS(s, { label: 'FOCUS exports to 20 Nov 2026 (starting data)', seed: true, id: null }); if (note) toast(note, 7000); });
   }
   function withTimeout(p, ms) { return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, ms); })]); }
   function b64(buf) { var u = new Uint8Array(buf), out = '', k = 0x8000; for (var i = 0; i < u.length; i += k) out += String.fromCharCode.apply(null, u.subarray(i, i + k)); return btoa(out); }
@@ -358,6 +457,17 @@
     var out = JSON.parse(JSON.stringify(old || {})); out.sources = out.sources || {}; out.have = out.have || {};
     Object.keys(nw.have || {}).forEach(function (id) { (KEYS[id] || []).forEach(function (k) { if (nw[k] !== undefined) out[k] = nw[k]; else delete out[k]; }); out.sources[id] = nw.sources[id]; out.have[id] = true; });
     out.builtAt = nw.builtAt; out.v = nw.v; return out;
+  }
+
+  function makeSnap(sheets) {
+    var raw = E.pack(sheets, SNAP ? SNAP.raw : {}), ch = JSON.parse(JSON.stringify(SNAP && SNAP.credHist || {}));
+    sheets.filter(function (x) { return x.tpl && x.tpl.id === 'VENDOR'; }).forEach(function (x) {
+      var m = String(x.period || '').match(/to\s*(\d{2})\/(\d{2})\/(\d{4})/), d = m ? m[3] + '-' + m[2] + '-' + m[1] : isoD(new Date()), o = {};
+      x.rows.forEach(function (r) { var n = String(r['Vendor Name'] || '').trim(); if (n && n !== 'GRIR') o[n] = E.num(r['Credit Days (master)']); });
+      ch[d] = o;
+    });
+    var ks = Object.keys(ch).sort(); while (ks.length > 24) delete ch[ks.shift()];
+    return { v: 2, raw: raw, credHist: ch, builtAt: new Date().toISOString() };
   }
   function labelFor(s) {
     var d = new Date(); var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -427,6 +537,7 @@
         h += '</table>';
         var ids = {}; PENDING.forEach(function (s) { ids[s.tpl.id] = 1; });
         if (ids.REGISTER && !ids.STOCK) h += '<div class="banner warn" style="margin-top:10px">Purchase Register uploaded without Purchased vs Consumed: critical single-source items need both. Add that export to the same upload for the risk figures.</div>';
+        if (PENDING.length && !SNAP && S && !S.empty) h += '<div class="banner warn" style="margin-top:10px">The data now in use is in the earlier format. Upload <b>all</b> the FOCUS exports together this time; files left out will show as missing.</div>';
         if (!PENDING.length) h += '<div class="banner warn" style="margin-top:10px">Nothing to apply. Check that the files are the FOCUS exports or filled templates.</div>';
         else h += '<div class="row" style="margin-top:12px"><button class="btn y" id="apply">' + ((DB || API) && CANWRITE ? 'Save as current data for everyone' : 'Apply for me (not saved)') + '</button>' + ((DB || API) && CANWRITE ? '<button class="btn o" id="preview">Preview only</button>' : '') + '<span class="muted">Files not in this upload keep their current figures.</span></div>';
         REVIEW = h + '</div>'; showReview();
@@ -443,7 +554,7 @@
   function applyPending(save) {
     if (!PENDING || !PENDING.length) return;
     REVIEW = '';
-    var nw = E.build(PENDING), merged = merge(S && S.empty ? {} : S, nw), label = labelFor(merged); delete merged.empty;
+    var merged = makeSnap(PENDING), label = labelFor({ sources: srcOf(E.unpack(merged.raw)) });
     var files = PENDING.map(function (s) { return s.tpl.name; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
     if (!save) { setS(merged, { label: label + ' (preview, not saved)', seed: false, id: null }); toast('Applied for you only. Reload to go back to the saved data.'); location.hash = '#home'; return; }
     if (API) {
@@ -518,7 +629,7 @@
     v.innerHTML = '<h2 class="sec">Templates</h2><p class="lead">The FOCUS exports are the main entry: their templates use exactly the same layout and column headings, so a team member can fill one by hand or paste FOCUS data into it. Every template carries a filled example row and a “How to fill” sheet listing each column, whether it is required, and its format.</p>' +
       '<div class="row" style="margin-bottom:14px"><button class="btn y" id="allF">Download all ' + F.length + ' FOCUS formats in one workbook</button>' + (X.length ? '<button class="btn o" id="allX">Download the ' + X.length + ' additional-data templates</button>' : '') + (DL || API ? '' : '<span class="muted">Downloads work when the page is opened on claude.ai.</span>') + '</div>' +
       '<h2 class="sec" style="font-size:21px">FOCUS export formats</h2><div class="grid g2">' + F.map(card).join('') + '</div>' +
-      (X.length ? '<h2 class="sec" style="font-size:21px;margin-top:20px">Additional data the reports already show as “Needs data”</h2><p class="lead">FOCUS does not export these yet. Filling them switches on the panels marked “Needs data” in the MIS pages; nothing new is added to the reports.</p><div class="grid g2">' + X.map(card).join('') + '</div>' : '');
+      (X.length ? '<h2 class="sec" style="font-size:21px;margin-top:20px">Additional data for the panels marked “Needs data”</h2><p class="lead">FOCUS does not export these yet, or exports them in a form the MIS cannot read. Each one switches on specific panels (listed on its card). Fill them from FOCUS screens, the QC register, accounts or stores, and upload them with the FOCUS files or on their own.</p><div class="grid g2">' + X.map(card).join('') + '</div>' : '');
     v.querySelectorAll('[data-tpl]').forEach(function (b) { b.onclick = function () { var t = E.TEMPLATES.filter(function (x) { return x.id === b.getAttribute('data-tpl'); })[0]; saveBook([t], 'Template - ' + t.name.replace(/[–\/]/g, '-') + '.xlsx'); }; });
     v.querySelector('#allF').onclick = function () { saveBook(F, 'Purchase MIS - FOCUS export templates.xlsx'); };
     var ax = v.querySelector('#allX'); if (ax) ax.onclick = function () { saveBook(X, 'Purchase MIS - additional data templates.xlsx'); };
